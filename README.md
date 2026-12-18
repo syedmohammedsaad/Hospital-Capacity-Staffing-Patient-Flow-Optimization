@@ -8,6 +8,39 @@ An operations analytics case study examining daily bed utilisation, admissions, 
 - Which units experience the longest emergency waits?
 - Where does staffing coverage fall below a simple workload benchmark?
 
+## Visual overview
+
+### Patient-flow and capacity workflow
+```mermaid
+flowchart TD
+ A[Daily unit operations] --> B[Validate bed, flow and staffing data]
+ B --> C[Calculate occupancy and admissions minus discharges]
+ C --> D[Compare units and daily pressure]
+ D --> E[Flag occupancy and coverage indicators]
+ E --> F[Operational review]
+ F --> G[Discharge, scheduling and bed-flow actions]
+```
+
+### Average bed occupancy by unit
+Calculated from the eight daily snapshots in the synthetic dataset.
+
+```mermaid
+xychart-beta
+ title "Average bed occupancy"
+ x-axis ["Medical","Surgical","ICU"]
+ y-axis "Occupancy percent" 0 --> 100
+ bar [91.9,90.0,87.5]
+```
+
+### Average emergency wait indicator by unit
+```mermaid
+xychart-beta
+ title "Average wait minutes"
+ x-axis ["Medical","Surgical","ICU"]
+ y-axis "Minutes" 0 --> 80
+ bar [57,48.3,23]
+```
+
 ## Project structure
 - `data/daily_operations.csv` — illustrative synthetic daily unit-level data.
 - `src/analyze_capacity.py` — capacity, flow, and staffing analysis.
